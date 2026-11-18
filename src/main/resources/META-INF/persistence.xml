@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+  <persistence-unit name="logichainPU" transaction-type="JTA">
+    <jta-data-source>java:jboss/datasources/LogiChainDS</jta-data-source>
+    <!-- Chaque partie ajoute ses entités ici (ou laisser WildFly les détecter) -->
+    <properties>
+      <property name="hibernate.hbm2ddl.auto" value="none"/>
+      <property name="hibernate.show_sql" value="true"/>
+    </properties>
+  </persistence-unit>
+</persistence>

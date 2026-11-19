@@ -1,15 +1,38 @@
 services:
-  db:
-    image: postgres:16
+  postgres:
+    image: postgres:16-alpine
     container_name: logichain-db
     environment:
       POSTGRES_DB: logichain
-      POSTGRES_USER: logichain
-      POSTGRES_PASSWORD: logichain
+      POSTGRES_USER: logichain_user
+      POSTGRES_PASSWORD: logichain_pass
     ports:
       - "5432:5432"
     volumes:
-      - ./db:/docker-entrypoint-initdb.d
       - pgdata:/var/lib/postgresql/data
+      - ./db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/02_donnees_demo.sql:/docker-entrypoint-initdb.d/02_donnees_demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logichain_user -d logichain"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  wildfly:
+    image: quay.io/wildfly/wildfly:latest
+    container_name: logichain-wildfly
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"   # Application Web (http://localhost:8080/logichain)
+      - "9990:9990"   # Console d'administration WildFly
+    environment:
+      WILDFLY_ADMIN_USER: admin
+      WILDFLY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./target/logichain.war:/opt/jboss/wildfly/standalone/deployments/logichain.war
+      - ./wildfly/add-datasource.cli:/opt/jboss/wildfly/customization/add-datasource.cli:ro
+
 volumes:
   pgdata:

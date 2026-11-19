@@ -65,3 +65,46 @@ CREATE TRIGGER trg_trace_immuable
 
 -- ===================== PARTIE B : généalogie, incident, rappel =====================
 -- À compléter par la partie B : composition_lot, incident, livraison (+ index)
+-- ==========================================================
+-- PARTIE B : Généalogie (Composition), Incidents et Livraisons
+-- ==========================================================
+
+CREATE TABLE IF NOT EXISTS composition_lot (
+                                               lot_parent_id    BIGINT         NOT NULL,
+                                               lot_composant_id BIGINT         NOT NULL,
+                                               quantite         NUMERIC(12, 2) NOT NULL CHECK (quantite > 0),
+    PRIMARY KEY (lot_parent_id, lot_composant_id),
+    CONSTRAINT fk_comp_parent    FOREIGN KEY (lot_parent_id)    REFERENCES lot(id) ON DELETE CASCADE,
+    CONSTRAINT fk_comp_composant FOREIGN KEY (lot_composant_id) REFERENCES lot(id) ON DELETE RESTRICT,
+    CONSTRAINT chk_comp_no_self  CHECK (lot_parent_id <> lot_composant_id)
+    );
+
+CREATE INDEX IF NOT EXISTS idx_composition_composant ON composition_lot(lot_composant_id);
+
+CREATE TABLE IF NOT EXISTS incident (
+                                        id               BIGSERIAL      PRIMARY KEY,
+                                        lot_id           BIGINT         NOT NULL,
+                                        declarant_id     BIGINT         NOT NULL,
+                                        motif            TEXT           NOT NULL,
+                                        gravite          VARCHAR(20)    NOT NULL DEFAULT 'MAJEURE',
+    statut           VARCHAR(20)    NOT NULL DEFAULT 'OUVERT' CHECK (statut IN ('OUVERT', 'CLOS')),
+    date_declaration TIMESTAMP      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_incident_lot       FOREIGN KEY (lot_id)       REFERENCES lot(id),
+    CONSTRAINT fk_incident_declarant FOREIGN KEY (declarant_id) REFERENCES acteur(id)
+    );
+
+CREATE INDEX IF NOT EXISTS idx_incident_lot ON incident(lot_id);
+
+CREATE TABLE IF NOT EXISTS livraison (
+                                         id             BIGSERIAL      PRIMARY KEY,
+                                         lot_id         BIGINT         NOT NULL,
+                                         client_id      BIGINT         NOT NULL,
+                                         quantite       NUMERIC(12, 2) NOT NULL CHECK (quantite > 0),
+    date_livraison DATE           NOT NULL DEFAULT CURRENT_DATE,
+    reference_bl   VARCHAR(100),
+    CONSTRAINT fk_livraison_lot    FOREIGN KEY (lot_id)    REFERENCES lot(id),
+    CONSTRAINT fk_livraison_client FOREIGN KEY (client_id) REFERENCES acteur(id)
+    );
+
+CREATE INDEX IF NOT EXISTS idx_livraison_lot    ON livraison(lot_id);
+CREATE INDEX IF NOT EXISTS idx_livraison_client ON livraison(client_id);

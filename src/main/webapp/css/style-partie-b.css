@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #198754; /* Vert des boutons */
+    --dark-bg: #0b1c33;       /* Bleu très foncé de la navbar */
+    --body-bg: #f4f6f9;       /* Gris bleuté clair du fond */
+    --card-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--body-bg);
+    color: #333;
+}
+
+/* Style de la Navbar (pour le header.jspf) */
+.navbar-custom {
+    background-color: var(--dark-bg);
+    padding: 1rem 2rem;
+}
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+    color: white !important;
+}
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+    color: #a3b8cc !important;
+}
+
+/* Style des cartes (Cards) */
+.card-custom {
+    background: white;
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 1.5rem;
+}
+
+/* Style des tableaux */
+.table-custom {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+.table-custom thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+    font-weight: 600;
+    color: #495057;
+    padding: 1rem;
+}
+.table-custom tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Boutons personnalisés */
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+}
+.btn-primary-custom:hover {
+    background-color: #146c43;
+    color: white;
+}
+
+/* Espacement global */
+.page-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+}

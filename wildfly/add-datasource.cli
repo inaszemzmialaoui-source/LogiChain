@@ -1,5 +1,3 @@
-# Exécution : $WILDFLY_HOME/bin/jboss-cli.sh --connect --file=add-datasource.cli
-# Prérequis : placer postgresql.jar (driver JDBC) à côté de ce fichier.
-module add --name=org.postgresql --resources=postgresql.jar --dependencies=jakarta.api,jakarta.transaction.api
+module add --name=org.postgresql --resources=/opt/jboss/postgresql.jar --dependencies=jakarta.transaction.api,jakarta.persistence.api,jakarta.annotation.api
 /subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-xa-datasource-class-name=org.postgresql.xa.PGXADataSource)
-data-source add --name=LogiChainDS --jndi-name=java:jboss/datasources/LogiChainDS --driver-name=postgresql --connection-url=jdbc:postgresql://localhost:5432/logichain --user-name=logichain --password=logichain
+data-source add --name=LogiChainDS --jndi-name=java:jboss/datasources/LogiChainDS --driver-name=postgresql --connection-url=jdbc:postgresql://postgres:5432/logichain --user-name=logichain_user --password=logichain_pass

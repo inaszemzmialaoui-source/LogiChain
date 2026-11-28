@@ -28,8 +28,7 @@ class IncidentClotureRequeteTest {
         cx = DriverManager.getConnection(url,
                 System.getProperty("test.db.user"), System.getProperty("test.db.password"));
         cx.setAutoCommit(false);
-        produit = insert("INSERT INTO produit(nom) VALUES (?)", "Produit test");
-        gestionnaire = acteur("T-Gestionnaire");
+        produit = insert("INSERT INTO produit(reference,nom) VALUES (?,?)", "REF-" + UUID.randomUUID(), "Produit test");        gestionnaire = acteur("T-Gestionnaire");
     }
 
     @AfterEach

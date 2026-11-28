@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%-- Attributs attendus : lotsEnStock (LotEnStockDto), clients (ClientChoixDto), erreur, message,
      lotIdSaisi, clientIdSaisi, quantiteSaisie, dateSaisie --%>
 <jsp:include page="/WEB-INF/header.jspf"/>
@@ -57,7 +58,7 @@
                 <div class="mb-3">
                     <label for="quantite" class="form-label">Quantité</label>
                     <input id="quantite" name="quantite" type="number" step="0.001" min="0.001"
-                           class="form-control form-control-lg mb-3" value="<c:out value='${quantiteSaisie}'/>" required>
+                           class="form-control form-control-lg mb-3" value="${fn:escapeXml(quantiteSaisie)}'/>" required>
                 </div>
                 <div class="mb-3">
                     <label for="dateLivraison" class="form-label">Date de livraison</label>

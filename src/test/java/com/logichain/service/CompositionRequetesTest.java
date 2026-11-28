@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -26,8 +27,7 @@ class CompositionRequetesTest {
         cx = DriverManager.getConnection(url,
                 System.getProperty("test.db.user"), System.getProperty("test.db.password"));
         cx.setAutoCommit(false);
-        produit = insert("INSERT INTO produit(nom) VALUES (?)", "Produit test");
-    }
+        produit = insert("INSERT INTO produit(reference,nom) VALUES (?,?)", "REF-" + UUID.randomUUID(), "Produit test");    }
 
     @AfterEach
     void annuler() throws SQLException {

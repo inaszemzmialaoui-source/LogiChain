@@ -26,8 +26,7 @@ class LivraisonRequetesTest {
         cx = DriverManager.getConnection(url,
                 System.getProperty("test.db.user"), System.getProperty("test.db.password"));
         cx.setAutoCommit(false);
-        produit = insert("INSERT INTO produit(nom) VALUES (?)", "Produit test");
-        roleClient = roleClient();
+        produit = insert("INSERT INTO produit(reference,nom) VALUES (?,?)", "REF-" + UUID.randomUUID(), "Produit test");        roleClient = roleClient();
     }
 
     @AfterEach

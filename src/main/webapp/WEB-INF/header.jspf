@@ -1,15 +1,158 @@
+
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.logichain.entity.Acteur" %>
+
+<%
+  Acteur acteurMenu = (Acteur) session.getAttribute("acteurConnecte");
+
+  if (acteurMenu == null) {
+    response.sendRedirect(request.getContextPath() + "/login");
+    return;
+  }
+
+  boolean adminMenu = acteurMenu.possedeRole("ADMIN");
+  boolean pageProduits = request.getRequestURI().contains("/produits");
+  boolean pageHistorique = request.getRequestURI().contains("/historique");
+  boolean pageLots = request.getRequestURI().contains("/lots");
+
+  String roleUtilisateur = "Utilisateur";
+
+  if (acteurMenu.possedeRole("ADMIN")) {
+    roleUtilisateur = "Administrateur";
+  } else if (acteurMenu.possedeRole("FOURNISSEUR")) {
+    roleUtilisateur = "Fournisseur";
+  } else if (acteurMenu.possedeRole("TRANSPORTEUR")) {
+    roleUtilisateur = "Transporteur";
+  } else if (acteurMenu.possedeRole("ENTREPOT")) {
+    roleUtilisateur = "Entrepôt";
+  } else if (acteurMenu.possedeRole("CLIENT")) {
+    roleUtilisateur = "Client";
+  }
+%>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LogiChain</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="${pageContext.request.contextPath}/css/style.css" rel="stylesheet">
+
+  <title>LogiChain | Gestion logistique</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link href="${pageContext.request.contextPath}/css/style.css"
+        rel="stylesheet">
 </head>
+
 <body>
-<nav class="navbar navbar-dark bg-dark px-3">
-  <a class="navbar-brand" href="${pageContext.request.contextPath}/">LogiChain</a>
-</nav>
-<main class="container my-4">
+
+<div class="app-layout" id="appLayout">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">
+        <i class="bi bi-box-seam"></i>
+      </div>
+
+      <div class="brand-info">
+        <span class="brand-name">LogiChain</span>
+        <small>LOGISTICS PLATFORM</small>
+      </div>
+    </div>
+
+    <div class="sidebar-section-title">ESPACE DE TRAVAIL</div>
+
+    <nav class="sidebar-menu">
+
+      <a class="sidebar-link <%= pageLots && !pageHistorique ? "active" : "" %>"
+         href="${pageContext.request.contextPath}/lots"
+         title="Gestion des lots">
+                <span class="sidebar-icon">
+                    <i class="bi bi-grid-1x2"></i>
+                </span>
+        <span>Gestion des lots</span>
+      </a>
+
+      <a class="sidebar-link <%= pageHistorique ? "active" : "" %>"
+         href="${pageContext.request.contextPath}/lots/historique"
+         title="Consulter l'historique général">
+                <span class="sidebar-icon">
+                    <i class="bi bi-clock-history"></i>
+                </span>
+        <span>Historique</span>
+      </a>
+
+      <% if (adminMenu) { %>
+      <a class="sidebar-link <%= pageProduits ? "active" : "" %>"
+         href="${pageContext.request.contextPath}/produits"
+         title="Gestion des produits">
+                <span class="sidebar-icon">
+                    <i class="bi bi-boxes"></i>
+                </span>
+        <span>Gestion des produits</span>
+      </a>
+      <% } %>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="sidebar-status">
+        <span class="status-indicator"></span>
+        <span>Plateforme opérationnelle</span>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">
+          <i class="bi bi-person"></i>
+        </div>
+
+        <div class="sidebar-user-info">
+          <strong><%= acteurMenu.getNom() %></strong>
+          <small><%= roleUtilisateur %></small>
+        </div>
+      </div>
+
+      <a href="${pageContext.request.contextPath}/logout"
+         class="sidebar-logout">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Déconnexion</span>
+      </a>
+
+    </div>
+
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-main">
+
+    <div class="page-topbar">
+
+      <button type="button"
+              class="sidebar-toggle"
+              id="sidebarToggle"
+              aria-label="Ouvrir ou fermer le menu"
+              aria-expanded="true"
+              title="Ouvrir / fermer le menu">
+        <i class="bi bi-layout-sidebar-inset"></i>
+      </button>
+
+      <div class="topbar-label">
+        <span class="topbar-title">Espace de travail</span>
+        <span class="topbar-subtitle">Gestion logistique</span>
+      </div>
+
+      <div class="topbar-user">
+        <span class="topbar-user-name"><%= acteurMenu.getNom() %></span>
+        <span class="topbar-user-role"><%= roleUtilisateur %></span>
+      </div>
+
+    </div>
+
+    <main class="page-container container-fluid">

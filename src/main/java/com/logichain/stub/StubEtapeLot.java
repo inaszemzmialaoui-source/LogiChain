@@ -2,6 +2,7 @@ package com.logichain.stub;
 
 import com.logichain.port.EtapeLot;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Vetoed;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
@@ -20,6 +21,7 @@ import jakarta.transaction.Transactional;
  *     }
  * }
  */
+@Vetoed
 @ApplicationScoped
 public class StubEtapeLot implements EtapeLot {
 

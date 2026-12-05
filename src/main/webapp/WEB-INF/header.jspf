@@ -1,67 +1,213 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.logichain.entity.Acteur" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<c:set var="currentUri" value="${not empty requestScope['jakarta.servlet.forward.request_uri'] ? requestScope['jakarta.servlet.forward.request_uri'] : pageContext.request.requestURI}" />
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LogiChain - Traçabilité</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <!-- CSS LogiChain -->
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/style-partie-b.css">
-</head>
-<body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark navbar-dark-blue mb-4">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="${pageContext.request.contextPath}/">
-      <i class="bi bi-box-seam fs-4"></i>
-      <span class="fw-bold fs-5">LogiChain</span>
-    </a>
+<%
+    // ===== Session (partie C) =====
+    Acteur acteurMenu = (Acteur) session.getAttribute("acteurConnecte");
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    // Redirection de C conservée pour une inclusion statique (<%@ include %>).
+// Dans un <jsp:include>, elle est ignorée par le conteneur : la protection reste à l'AuthFilter.
+    boolean inclusionDynamique = request.getAttribute("jakarta.servlet.include.request_uri") != null;
+    if (acteurMenu == null && !inclusionDynamique) {
+    response.sendRedirect(request.getContextPath() + "/login");
+    return;
+    }
 
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto gap-2">
-        <!-- Liens de navigation -->
-        <li class="nav-item">
-          <a class="nav-link ${fn:contains(currentUri, '/lots') ? 'active' : ''}" href="${pageContext.request.contextPath}/lots">
-            <i class="bi bi-boxes me-1"></i> Lots
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link ${fn:contains(currentUri, '/rappel') ? 'active' : ''}" href="${pageContext.request.contextPath}/rappel/declarer">
-            <i class="bi bi-exclamation-triangle me-1"></i> Incidents
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link ${fn:contains(currentUri, '/entrepot') ? 'active' : ''}" href="${pageContext.request.contextPath}/entrepot/livraison">
-            <i class="bi bi-truck me-1"></i> Livraisons
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link ${fn:contains(currentUri, '/client') ? 'active' : ''}" href="${pageContext.request.contextPath}/client/mes-livraisons">
-            <i class="bi bi-person me-1"></i> Espace Client
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link ${fn:contains(currentUri, '/admin') ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/acteurs">
-            <i class="bi bi-shield-lock me-1"></i> Admin
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+    // ===== Page courante (approche de B : URL d'origine, valable après un forward) =====
+    String contexte = request.getContextPath();
+    String uriBrute = (String) request.getAttribute("jakarta.servlet.forward.request_uri");
+    if (uriBrute == null) {
+    uriBrute = request.getRequestURI();
+    }
+    String chemin = uriBrute.startsWith(contexte) ? uriBrute.substring(contexte.length()) : uriBrute;
 
-<!-- ON OUVRE LE MAIN ICI (sans le fermer) -->
-<main class="container page-container">
+    boolean adminMenu      = acteurMenu != null && acteurMenu.possedeRole("ADMIN");
+    boolean pageProduits   = chemin.contains("/produits");
+    boolean pageHistorique = chemin.contains("/historique");
+    boolean pageLots       = chemin.contains("/lots");
+    boolean pageIncidents  = chemin.contains("/rappel");
+    boolean pageLivraisons = chemin.contains("/entrepot");
+    boolean pageClient     = chemin.contains("/client");
+    boolean pageAdmin      = chemin.contains("/admin");
+
+    // ===== Utilisateur affiché (sans session : « Invité ») =====
+    String nomMenu = "Invité";
+    String roleUtilisateur = "Utilisateur";
+    if (acteurMenu != null) {
+    nomMenu = acteurMenu.getNom();
+    if (acteurMenu.possedeRole("ADMIN")) {
+    roleUtilisateur = "Administrateur";
+    } else if (acteurMenu.possedeRole("FOURNISSEUR")) {
+    roleUtilisateur = "Fournisseur";
+    } else if (acteurMenu.possedeRole("TRANSPORTEUR")) {
+    roleUtilisateur = "Transporteur";
+    } else if (acteurMenu.possedeRole("ENTREPOT")) {
+    roleUtilisateur = "Entrepôt";
+    } else if (acteurMenu.possedeRole("CLIENT")) {
+    roleUtilisateur = "Client";
+    }
+    }
+    pageContext.setAttribute("nomMenu", nomMenu);   // affiché avec <c:out> pour échapper le HTML
+        %>
+
+        <!DOCTYPE html>
+        <html lang="fr">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>LogiChain | Gestion logistique</title>
+
+        <!-- Google Fonts (B) -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <!-- Bootstrap 5 et icônes : une seule version pour toute l'application -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+        <!-- CSS de la partie C (gabarit, barre latérale), puis CSS de la partie B (cartes, tableaux, formulaires) -->
+        <link href="${pageContext.request.contextPath}/css/style.css" rel="stylesheet">
+        <link href="${pageContext.request.contextPath}/resources/css/style-partie-b.css" rel="stylesheet">
+        </head>
+
+        <body>
+
+        <div class="app-layout" id="appLayout">
+
+        <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+        <div class="sidebar-logo">
+        <i class="bi bi-box-seam"></i>
+        </div>
+
+        <div class="brand-info">
+        <span class="brand-name">LogiChain</span>
+        <small>LOGISTICS PLATFORM</small>
+        </div>
+        </div>
+
+        <!-- ===== Partie C ===== -->
+        <div class="sidebar-section-title">ESPACE DE TRAVAIL</div>
+
+        <nav class="sidebar-menu">
+
+        <a class="sidebar-link <%= pageLots && !pageHistorique && !pageIncidents ? "active" : "" %>"
+        href="${pageContext.request.contextPath}/lots"
+        title="Gestion des lots">
+        <span class="sidebar-icon"><i class="bi bi-grid-1x2"></i></span>
+        <span>Gestion des lots</span>
+        </a>
+
+        <a class="sidebar-link <%= pageHistorique ? "active" : "" %>"
+        href="${pageContext.request.contextPath}/lots/historique"
+        title="Consulter l'historique général">
+        <span class="sidebar-icon"><i class="bi bi-clock-history"></i></span>
+        <span>Historique</span>
+        </a>
+
+        <% if (adminMenu) { %>
+        <a class="sidebar-link <%= pageProduits ? "active" : "" %>"
+        href="${pageContext.request.contextPath}/produits"
+        title="Gestion des produits">
+        <span class="sidebar-icon"><i class="bi bi-boxes"></i></span>
+        <span>Gestion des produits</span>
+        </a>
+        <% } %>
+
+        </nav>
+
+        <!-- ===== Partie B ===== -->
+        <div class="sidebar-section-title">SUIVI ET RAPPELS</div>
+
+        <nav class="sidebar-menu">
+
+        <a class="sidebar-link <%= pageIncidents ? "active" : "" %>"
+        href="${pageContext.request.contextPath}/rappel/declarer"
+        title="Déclarer un incident et suivre les rappels">
+        <span class="sidebar-icon"><i class="bi bi-exclamation-triangle"></i></span>
+        <span>Incidents</span>
+        </a>
+
+        <a class="sidebar-link <%= pageLivraisons ? "active" : "" %>"
+        href="${pageContext.request.contextPath}/entrepot/livraison"
+        title="Enregistrer une livraison">
+        <span class="sidebar-icon"><i class="bi bi-truck"></i></span>
+        <span>Livraisons</span>
+        </a>
+
+        <a class="sidebar-link <%= pageClient ? "active" : "" %>"
+        href="${pageContext.request.contextPath}/client/mes-livraisons"
+        title="Consulter mes livraisons">
+        <span class="sidebar-icon"><i class="bi bi-person"></i></span>
+        <span>Espace client</span>
+        </a>
+
+        <% if (adminMenu) { %>
+        <a class="sidebar-link <%= pageAdmin ? "active" : "" %>"
+        href="${pageContext.request.contextPath}/admin/acteurs"
+        title="Administration des acteurs">
+        <span class="sidebar-icon"><i class="bi bi-shield-lock"></i></span>
+        <span>Administration</span>
+        </a>
+        <% } %>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+        <div class="sidebar-status">
+        <span class="status-indicator"></span>
+        <span>Plateforme opérationnelle</span>
+        </div>
+
+        <div class="sidebar-user">
+        <div class="sidebar-avatar">
+        <i class="bi bi-person"></i>
+        </div>
+
+        <div class="sidebar-user-info">
+        <strong><c:out value="${nomMenu}"/></strong>
+        <small><%= roleUtilisateur %></small>
+        </div>
+        </div>
+
+        <a href="${pageContext.request.contextPath}/logout" class="sidebar-logout">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Déconnexion</span>
+        </a>
+
+        </div>
+
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="app-main">
+
+        <div class="page-topbar">
+
+        <button type="button"
+        class="sidebar-toggle"
+        id="sidebarToggle"
+        aria-label="Ouvrir ou fermer le menu"
+        aria-expanded="true"
+        title="Ouvrir / fermer le menu">
+        <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+
+        <div class="topbar-label">
+        <span class="topbar-title">Espace de travail</span>
+        <span class="topbar-subtitle">Gestion logistique</span>
+        </div>
+
+        <div class="topbar-user">
+        <span class="topbar-user-name"><c:out value="${nomMenu}"/></span>
+        <span class="topbar-user-role"><%= roleUtilisateur %></span>
+        </div>
+
+        </div>
+
+        <!-- Le <main> est fermé dans footer.jspf -->
+        <main class="page-container container-fluid">

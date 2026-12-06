@@ -6,8 +6,8 @@
     // ===== Session (partie C) =====
     Acteur acteurMenu = (Acteur) session.getAttribute("acteurConnecte");
 
-    // Redirection de C conservée pour une inclusion statique (<%@ include %>).
-// Dans un <jsp:include>, elle est ignorée par le conteneur : la protection reste à l'AuthFilter.
+    // Redirection de C conservée pour conserver une inclusion statique (%@ include %).
+    // Dans un jsp:include, elle est ignorée par le conteneur : la protection reste à l'AuthFilter.
     boolean inclusionDynamique = request.getAttribute("jakarta.servlet.include.request_uri") != null;
     if (acteurMenu == null && !inclusionDynamique) {
     response.sendRedirect(request.getContextPath() + "/login");
@@ -22,7 +22,11 @@
     }
     String chemin = uriBrute.startsWith(contexte) ? uriBrute.substring(contexte.length()) : uriBrute;
 
-    boolean adminMenu      = acteurMenu != null && acteurMenu.possedeRole("ADMIN");
+    boolean adminMenu        = acteurMenu != null && acteurMenu.possedeRole("ADMIN");
+    boolean fournisseurMenu  = acteurMenu != null && acteurMenu.possedeRole("FOURNISSEUR");
+    boolean transporteurMenu = acteurMenu != null && acteurMenu.possedeRole("TRANSPORTEUR");
+    boolean entrepotMenu     = acteurMenu != null && acteurMenu.possedeRole("ENTREPOT");
+    boolean clientMenu       = acteurMenu != null && acteurMenu.possedeRole("CLIENT");
     boolean pageProduits   = chemin.contains("/produits");
     boolean pageHistorique = chemin.contains("/historique");
     boolean pageLots       = chemin.contains("/lots");
@@ -117,42 +121,39 @@
 
         </nav>
 
-        <!-- ===== Partie B ===== -->
-        <div class="sidebar-section-title">SUIVI ET RAPPELS</div>
+            <!-- ===== Partie B ===== -->
+            <div class="sidebar-section-title">SUIVI ET RAPPELS</div>
 
-        <nav class="sidebar-menu">
+            <nav class="sidebar-menu">
 
-        <a class="sidebar-link <%= pageIncidents ? "active" : "" %>"
-        href="${pageContext.request.contextPath}/rappel/declarer"
-        title="Déclarer un incident et suivre les rappels">
-        <span class="sidebar-icon"><i class="bi bi-exclamation-triangle"></i></span>
-        <span>Incidents</span>
-        </a>
+                <% if (adminMenu || fournisseurMenu || entrepotMenu) { %>
+                <a class="sidebar-link <%= pageIncidents ? "active" : "" %>"
+                   href="${pageContext.request.contextPath}/rappel/declarer"
+                   title="Déclarer un incident et suivre les rappels">
+                    <span class="sidebar-icon"><i class="bi bi-exclamation-triangle"></i></span>
+                    <span>Incidents</span>
+                </a>
+                <% } %>
 
-        <a class="sidebar-link <%= pageLivraisons ? "active" : "" %>"
-        href="${pageContext.request.contextPath}/entrepot/livraison"
-        title="Enregistrer une livraison">
-        <span class="sidebar-icon"><i class="bi bi-truck"></i></span>
-        <span>Livraisons</span>
-        </a>
+                <% if (entrepotMenu) { %>
+                <a class="sidebar-link <%= pageLivraisons ? "active" : "" %>"
+                   href="${pageContext.request.contextPath}/entrepot/livraison"
+                   title="Enregistrer une livraison">
+                    <span class="sidebar-icon"><i class="bi bi-truck"></i></span>
+                    <span>Livraisons</span>
+                </a>
+                <% } %>
 
-        <a class="sidebar-link <%= pageClient ? "active" : "" %>"
-        href="${pageContext.request.contextPath}/client/mes-livraisons"
-        title="Consulter mes livraisons">
-        <span class="sidebar-icon"><i class="bi bi-person"></i></span>
-        <span>Espace client</span>
-        </a>
+                <% if (clientMenu) { %>
+                <a class="sidebar-link <%= pageClient ? "active" : "" %>"
+                   href="${pageContext.request.contextPath}/client/mes-livraisons"
+                   title="Consulter mes livraisons">
+                    <span class="sidebar-icon"><i class="bi bi-person"></i></span>
+                    <span>Espace client</span>
+                </a>
+                <% } %>
 
-        <% if (adminMenu) { %>
-        <a class="sidebar-link <%= pageAdmin ? "active" : "" %>"
-        href="${pageContext.request.contextPath}/admin/acteurs"
-        title="Administration des acteurs">
-        <span class="sidebar-icon"><i class="bi bi-shield-lock"></i></span>
-        <span>Administration</span>
-        </a>
-        <% } %>
-
-        </nav>
+            </nav>
 
         <div class="sidebar-bottom">
 

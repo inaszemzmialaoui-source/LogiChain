@@ -32,14 +32,14 @@ public class GenealogieService {
                 JOIN lots_impactes i ON c.lot_composant_id = i.id
             )
             SELECT a.id, a.nom, a.email,
-                   lo.id, lo.numero_lot, p.nom,
+                   lo.id, lo.numero, p.nom,
                    l.quantite, to_char(l.date_livraison, 'DD/MM/YYYY')
             FROM lots_impactes i
             JOIN livraison l ON l.lot_id = i.id
             JOIN acteur a    ON a.id = l.client_id
             JOIN lot lo      ON lo.id = l.lot_id
             JOIN produit p   ON p.id = lo.produit_id
-            ORDER BY a.nom, lo.numero_lot, l.id
+            ORDER BY a.nom, lo.numero, l.id
             """;
 
     // ===== Composition =====
@@ -51,18 +51,18 @@ public class GenealogieService {
     static final String SQL_LOT_EXISTE = "SELECT 1 FROM lot WHERE id = ?1";
 
     static final String SQL_LOT = """
-            SELECT lo.id, lo.numero_lot, p.nom, lo.quantite
+            SELECT lo.id, lo.numero, p.nom, lo.quantite
             FROM lot lo JOIN produit p ON p.id = lo.produit_id
             WHERE lo.id = ?1
             """;
 
     static final String SQL_COMPOSANTS = """
-            SELECT lo.id, lo.numero_lot, p.nom, c.quantite_utilisee
+            SELECT lo.id, lo.numero, p.nom, c.quantite_utilisee
             FROM composition_lot c
             JOIN lot lo    ON lo.id = c.lot_composant_id
             JOIN produit p ON p.id = lo.produit_id
             WHERE c.lot_parent_id = ?1
-            ORDER BY lo.numero_lot
+            ORDER BY lo.numero
             """;
 
     /** ?1 = lot parent, ?2 = lot composant. */
@@ -94,11 +94,11 @@ public class GenealogieService {
                 FROM composition_lot c
                 JOIN utilisateurs u ON c.lot_composant_id = u.id
             )
-            SELECT lo.id, lo.numero_lot, p.nom
+            SELECT lo.id, lo.numero, p.nom
             FROM lot lo JOIN produit p ON p.id = lo.produit_id
             WHERE lo.id NOT IN (SELECT id FROM utilisateurs)
               AND lo.id NOT IN (SELECT lot_composant_id FROM composition_lot WHERE lot_parent_id = ?2)
-            ORDER BY lo.numero_lot
+            ORDER BY lo.numero
             """;
 
     @PersistenceContext

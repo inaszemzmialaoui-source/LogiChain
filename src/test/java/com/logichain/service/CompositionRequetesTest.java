@@ -125,7 +125,7 @@ class CompositionRequetesTest {
     }
 
     private long lot(String numero) throws SQLException {
-        return insert("INSERT INTO lot(numero_lot, produit_id, quantite, etat_courant) VALUES (?, ?, ?, ?)",
+        return insert("INSERT INTO lot(numero, produit_id, quantite, etat_courant) VALUES (?, ?, ?, ?)",
                 numero, produit, new BigDecimal("100"), "FABRIQUE");
     }
 

@@ -1,9 +1,8 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="com.logichain.entity.Produit" %>
 <%@ page import="java.util.List" %>
 
-<%@ include file="/WEB-INF/header.jspf" %>
+<jsp:include page="/WEB-INF/header.jspf" />
 
 <div class="container-fluid py-4">
 
@@ -143,5 +142,4 @@
     </div>
 
 </div>
-
-<%@ include file="/WEB-INF/footer.jspf" %>
+<jsp:include page="/WEB-INF/footer.jspf" />

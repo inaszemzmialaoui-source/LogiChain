@@ -14,7 +14,7 @@
     }
 %>
 
-<%@ include file="/WEB-INF/header.jspf" %>
+<jsp:include page="/WEB-INF/header.jspf" />
 
 <%
     String mode = (String) request.getAttribute("mode");
@@ -191,4 +191,4 @@
 
 </div>
 
-<%@ include file="/WEB-INF/footer.jspf" %>
+<jsp:include page="/WEB-INF/footer.jspf" />

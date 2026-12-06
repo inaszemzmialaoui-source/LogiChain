@@ -337,4 +337,4 @@
 
 </div>
 
-<%@ include file="/WEB-INF/footer.jspf" %>
+<jsp:include page="/WEB-INF/footer.jspf" />

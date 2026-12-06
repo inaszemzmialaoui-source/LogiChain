@@ -43,13 +43,13 @@ public class LivraisonService {
     static final String SQL_CLIENTS = "SELECT DISTINCT a.id, a.nom, a.email" + FROM_CLIENTS + " ORDER BY a.nom";
 
     static final String SQL_LOTS_EN_STOCK = """
-            SELECT id, numero_lot, produit_nom, disponible FROM (
-                SELECT lo.id, lo.numero_lot, p.nom AS produit_nom,
+            SELECT id, numero, produit_nom, disponible FROM (
+                SELECT lo.id, lo.numero, p.nom AS produit_nom,
                        lo.quantite - COALESCE((SELECT SUM(l.quantite) FROM livraison l WHERE l.lot_id = lo.id), 0) AS disponible
                 FROM lot lo JOIN produit p ON p.id = lo.produit_id
                 WHERE lo.etat_courant = '%s') t
             WHERE disponible > 0
-            ORDER BY numero_lot
+            ORDER BY numero
             """.formatted(ETAT_EN_STOCK);
 
     /**
@@ -65,7 +65,7 @@ public class LivraisonService {
                 FROM composition_lot c
                 JOIN sources s ON c.lot_parent_id = s.lot_id
             )
-            SELECT lo.numero_lot, p.nom, l.quantite,
+            SELECT lo.numero, p.nom, l.quantite,
                    to_char(l.date_livraison, 'DD/MM/YYYY'),
                    EXISTS (SELECT 1 FROM sources s
                            JOIN incident i ON i.lot_id = s.lot_id

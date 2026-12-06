@@ -64,7 +64,7 @@ public class IncidentService {
     }
 
     public String numeroLot(long lotId) {
-        return (String) em.createNativeQuery("SELECT numero_lot FROM lot WHERE id = ?1")
+        return (String) em.createNativeQuery("SELECT numero FROM lot WHERE id = ?1")
                 .setParameter(1, lotId)
                 .getSingleResult();
     }
@@ -73,8 +73,8 @@ public class IncidentService {
     @SuppressWarnings("unchecked")
     public List<LotChoixDto> lotsPourSelection() {
         List<Object[]> lignes = em.createNativeQuery(
-                "SELECT lo.id, lo.numero_lot, p.nom FROM lot lo "
-                        + "JOIN produit p ON p.id = lo.produit_id ORDER BY lo.numero_lot").getResultList();
+                "SELECT lo.id, lo.numero, p.nom FROM lot lo "
+                        + "JOIN produit p ON p.id = lo.produit_id ORDER BY lo.numero").getResultList();
         List<LotChoixDto> lots = new ArrayList<>(lignes.size());
         for (Object[] l : lignes) {
             lots.add(new LotChoixDto(((Number) l[0]).longValue(), (String) l[1], (String) l[2]));

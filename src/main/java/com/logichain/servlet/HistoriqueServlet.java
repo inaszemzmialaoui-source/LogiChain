@@ -3,6 +3,7 @@ package com.logichain.servlet;
 
 import com.logichain.entity.EvenementTrace;
 import com.logichain.entity.Lot;
+import com.logichain.service.LotService;
 import com.logichain.service.TracabiliteService;
 
 import jakarta.inject.Inject;
@@ -20,6 +21,8 @@ public class HistoriqueServlet extends HttpServlet {
 
     @Inject
     private TracabiliteService tracabiliteService;
+    @Inject
+    private LotService lotService;
 
     @Override
     protected void doGet(HttpServletRequest request,
@@ -44,7 +47,8 @@ public class HistoriqueServlet extends HttpServlet {
 
                 request.setAttribute("historique", historique);
                 request.setAttribute("lotId", lotId);
-
+                request.setAttribute("lot", lotService.trouverParId(lotId));
+                // ou le nom exact de la méthode findById dans LotService
                 request.getRequestDispatcher(
                         "/lots/historique.jsp"
                 ).forward(request, response);

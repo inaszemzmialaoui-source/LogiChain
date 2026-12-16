@@ -353,4 +353,17 @@ public class LotService {
         em.persist(evenement);
         em.flush();
     }
+
+    public Long idParNumero(String numero) {
+        if (numero == null || numero.isBlank()) {
+            return null;
+        }
+        try {
+            return em.createQuery("SELECT l.id FROM Lot l WHERE l.numero = :numero", Long.class)
+                    .setParameter("numero", numero.trim())
+                    .getSingleResult();
+        } catch (jakarta.persistence.NoResultException e) {
+            return null;
+        }
+    }
 }

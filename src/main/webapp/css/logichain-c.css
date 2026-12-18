@@ -1,0 +1,48 @@
+/* LogiChain - styles des pages d'accueil, d'administration et d'erreur. Palette alignée sur css/style.css. */
+:root {
+  --lc-primary: #0F5C4A;
+  --lc-primary-dark: #0A4538;
+  --lc-primary-light: #E3F4EE;
+  --lc-nav-bg: #0A2540;
+  --lc-body-bg: #F4F7F6;
+  --lc-text: #0B0F14;
+  --lc-muted: #64748B;
+  --lc-border: #E2E8F0;
+  --lc-radius: 14px;
+  --lc-shadow: 0 5px 22px rgba(10, 37, 64, .055);
+}
+.lc-body { background: var(--lc-body-bg); color: var(--lc-text); min-height: 100vh; display: flex; flex-direction: column; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.lc-main { flex: 1; padding-top: 2rem; padding-bottom: 2rem; }
+.lc-nav { background: var(--lc-nav-bg); }
+.lc-brand { color: #fff !important; font-weight: 700; letter-spacing: .2px; }
+.lc-link { color: #D5E2E9 !important; }
+.lc-link:hover { color: #fff !important; }
+.lc-toggler { border-color: rgba(255, 255, 255, .4); }
+.lc-toggler .navbar-toggler-icon { filter: invert(1); }
+.lc-user { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; color: #D5E2E9; }
+.lc-badge-role { background: var(--lc-primary-light); color: var(--lc-primary-dark); font-weight: 600; }
+.lc-card { border: 1px solid var(--lc-border); border-radius: var(--lc-radius); box-shadow: var(--lc-shadow); }
+.lc-btn-primary { background: var(--lc-primary); border-color: var(--lc-primary); color: #fff; }
+.lc-btn-primary:hover, .lc-btn-primary:focus { background: var(--lc-primary-dark); border-color: var(--lc-primary-dark); color: #fff; }
+.lc-page-head h1 { color: var(--lc-text); }
+.lc-footer { padding: 1rem 0; color: var(--lc-muted); font-size: .875rem; border-top: 1px solid var(--lc-border); background: #fff; }
+
+/* Connexion */
+.lc-login-wrap { display: flex; justify-content: center; align-items: center; min-height: 70vh; }
+.lc-login { width: 100%; max-width: 440px; }
+.lc-logo { width: 64px; height: 64px; margin: 0 auto; border-radius: 18px; background: var(--lc-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; }
+
+/* Accueil */
+.lc-tile { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: #fff; border: 1px solid var(--lc-border); border-radius: var(--lc-radius); box-shadow: var(--lc-shadow); color: var(--lc-text); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.lc-tile:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(10, 37, 64, .10); color: var(--lc-primary-dark); }
+.lc-tile-icon { font-size: 1.8rem; color: var(--lc-primary); }
+.lc-tile-label { font-weight: 600; }
+
+/* Administration */
+.lc-table thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--lc-muted); border-bottom: 1px solid var(--lc-border); }
+.lc-inactif td { opacity: .6; }
+.lc-edition { border-left: 4px solid var(--lc-primary); }
+
+/* Erreurs */
+.lc-error { padding: 4rem 1rem; }
+.lc-error-code { font-size: 5rem; font-weight: 800; color: var(--lc-primary); line-height: 1; }

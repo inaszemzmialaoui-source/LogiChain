@@ -30,10 +30,10 @@ CREATE TABLE produit (
 
 CREATE TABLE lot (
                      id               BIGSERIAL PRIMARY KEY,
-                     numero_lot       VARCHAR(50) UNIQUE NOT NULL, -- Renommé pour les tests
+                     numero           VARCHAR(50) UNIQUE NOT NULL,
                      produit_id       BIGINT NOT NULL REFERENCES produit(id),
                      quantite         INT    NOT NULL CHECK (quantite > 0),
-                     date_fabrication DATE   DEFAULT CURRENT_DATE, -- Facultatif pour les tests
+                     date_fabrication DATE   DEFAULT CURRENT_DATE,
                      etat_courant     VARCHAR(20) NOT NULL DEFAULT 'FABRIQUE',
                      version          BIGINT NOT NULL DEFAULT 0
 );

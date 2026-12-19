@@ -33,3 +33,7 @@ replay_pid*
 
 # J2ME
 .mtj.tmp/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example

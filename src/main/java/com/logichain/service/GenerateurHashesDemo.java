@@ -1,11 +1,16 @@
 
 package com.logichain.service;
 
+import java.util.Scanner;
+
 public class GenerateurHashesDemo {
 
     public static void main(String[] args) {
 
-        String motDePasse = "demo";
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Mot de passe des comptes de démonstration : ");
+        String motDePasse = scanner.nextLine();
 
         for (int i = 1; i <= 5; i++) {
 
@@ -13,9 +18,7 @@ public class GenerateurHashesDemo {
                     motDePasse.toCharArray()
             );
 
-            System.out.println(
-                    "Compte " + i + " : " + hash
-            );
+            System.out.println("Compte " + i + " : " + hash);
         }
     }
 }

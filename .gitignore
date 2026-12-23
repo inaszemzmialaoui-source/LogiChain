@@ -37,3 +37,9 @@ replay_pid*
 .env
 .env.*
 !.env.example
+
+*.tar
+*.tar.gz
+*.zip
+target/
+.env

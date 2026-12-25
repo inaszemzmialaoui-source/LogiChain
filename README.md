@@ -16,7 +16,7 @@ LogiChain suit un lot de sa fabrication à sa livraison et permet de réagir vit
 - retrouve, à partir d'un lot défectueux, les lots dérivés, les livraisons et les clients à prévenir ;
 - limite les pages et les données visibles selon le rôle de l'utilisateur.
 
-**Hors périmètre de cette version :** suivi GPS et capteurs IoT, intégration d'un ERP, blockchain réelle, scan de QR codes et codes-barres, facturation, application mobile native, Kafka, Neo4j et microservices.
+**Hors périmètre de cette version :** suivi GPS et capteurs IoT, intégration d'un ERP, blockchain réelle, codes-barres, facturation, application mobile native, Kafka, Neo4j et microservices.
 
 ### Équipe
 

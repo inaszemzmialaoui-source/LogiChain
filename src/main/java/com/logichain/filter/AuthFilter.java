@@ -53,6 +53,11 @@ public class AuthFilter implements Filter {
         HttpServletResponse res = (HttpServletResponse) response;
 
         String chemin = Chemins.chemin(req);
+        // Laisser passer les ressources statiques AVANT tout contrôle d'accès
+        if (chemin.startsWith("/resources/") || chemin.startsWith("/css/") || chemin.startsWith("/js/")) {
+            chain.doFilter(request, response);
+            return;
+        }
         HttpSession session = req.getSession(false);
         Acteur acteur = SessionActeur.lire(session);
         if (acteur != null) exposerContexte(req, session, acteur);
@@ -83,6 +88,7 @@ public class AuthFilter implements Filter {
         ReponsesSecurite.enTetesSecurite(res, true);
         chain.doFilter(request, response);
     }
+
 
     private boolean compteActif(Long id) {
         try {

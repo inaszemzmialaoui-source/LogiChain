@@ -2,6 +2,11 @@
 
 Projet de **Développement Web JEE** : ENSIASD, filière IL, S3, année 2026-2027. Encadrant : Pr. LAASSEM Brahim.
 
+> [!CAUTION]
+> **FONCTIONNALITÉ IMPLÉMENTÉE — IDENTIFICATION PAR QR CODE**
+>
+> **La génération et le scan de QR codes pour les lots sont bien implémentés et fonctionnels dans cette version** (non montrés dans la vidéo de démonstration principale par contrainte de durée de 4 minutes).
+> 
 ## 1. Présentation générale
 
 LogiChain suit un lot de sa fabrication à sa livraison et permet de réagir vite en cas de défaut.

@@ -3,8 +3,10 @@
 Projet de **Développement Web JEE** : ENSIASD, filière IL, S3, année 2026-2027. Encadrant : Pr. LAASSEM Brahim.
 
 > [!CAUTION]
-> >![QR Code Implémenté](https://img.shields.io/badge/QR_CODE-IMPL%C3%89MENT%C3%89_%26_FONCTIONNEL-DC2626?style=for-the-badge&logo=qrcode&logoColor=white)
-> **La génération et le scan de QR codes pour les lots sont bien implémentés et fonctionnels dans cette version** (non montrés dans la vidéo de démonstration principale par contrainte de durée de 4 minutes).
+> ![QR Code Implémenté](https://img.shields.io/badge/QR_CODE-IMPL%C3%89MENT%C3%89_%26_FONCTIONNEL-DC2626?style=for-the-badge&logo=qrcode&logoColor=white)
+>
+> **Note à l'attention de l'encadrant :** la fonctionnalité d'identification par **QR code** (génération et scan pour chaque lot) est entièrement **implémentée et fonctionnelle**.  
+> Elle n'a simplement pas été montrée dans la vidéo de démonstration principale afin de respecter la limite de **4 minutes**.
 > 
 ## 1. Présentation générale
 

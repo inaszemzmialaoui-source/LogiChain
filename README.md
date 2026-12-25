@@ -4,7 +4,7 @@ Projet de **Développement Web JEE** : ENSIASD, filière IL, S3, année 2026-202
 
 > [!CAUTION]
 > **FONCTIONNALITÉ IMPLÉMENTÉE — IDENTIFICATION PAR QR CODE**
->
+>![QR Code Implémenté](https://img.shields.io/badge/QR_CODE-IMPL%C3%89MENT%C3%89_%26_FONCTIONNEL-DC2626?style=for-the-badge&logo=qrcode&logoColor=white)
 > **La génération et le scan de QR codes pour les lots sont bien implémentés et fonctionnels dans cette version** (non montrés dans la vidéo de démonstration principale par contrainte de durée de 4 minutes).
 > 
 ## 1. Présentation générale

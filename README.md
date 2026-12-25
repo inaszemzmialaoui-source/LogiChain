@@ -6,8 +6,7 @@ Projet de **Développement Web JEE** : ENSIASD, filière IL, S3, année 2026-202
 > ![QR Code Implémenté](https://img.shields.io/badge/QR_CODE-IMPL%C3%89MENT%C3%89_%26_FONCTIONNEL-DC2626?style=for-the-badge&logo=qrcode&logoColor=white)
 >
 > **Note à l'attention de l'encadrant :** la fonctionnalité d'identification par **QR code** (génération et scan pour chaque lot) est entièrement **implémentée et fonctionnelle**.  
-> Elle n'a simplement pas été montrée dans la vidéo de démonstration principale afin de respecter la limite de **4 minutes**.
-> 
+> Elle n'a pas été incluse dans la vidéo de démonstration principale pour des raisons pratiques de capture vidéo (le scan physique nécessite un téléphone, une application de lecture externe et un second appareil pour filmer la manipulation).
 ## 1. Présentation générale
 
 LogiChain suit un lot de sa fabrication à sa livraison et permet de réagir vite en cas de défaut.

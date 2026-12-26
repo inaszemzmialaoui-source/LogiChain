@@ -42,7 +42,14 @@ public class QrServlet extends HttpServlet {
         if (configuree != null && !configuree.isBlank()) {
             return configuree.replaceAll("/+$", "");
         }
-        return req.getScheme() + "://" + req.getServerName() + ":" + req.getServerPort() + req.getContextPath();
+                String proto = req.getHeader("X-Forwarded-Proto");
+        String scheme = (proto != null && !proto.isBlank()) ? proto.split(",")[0].trim() : req.getScheme();
+        String hostHeader = req.getHeader("X-Forwarded-Host");
+        String host = (hostHeader != null && !hostHeader.isBlank()) ? hostHeader.split(",")[0].trim() : req.getServerName();
+        int port = req.getServerPort();
+        boolean portStandard = ("http".equalsIgnoreCase(scheme) && port == 80) || ("https".equalsIgnoreCase(scheme) && port == 443) || host.contains(":");
+        String portPart = (hostHeader == null && !portStandard) ? (":" + port) : "";
+        return scheme + "://" + host + portPart + req.getContextPath();
     }
 
     private static int tailleDemandee(HttpServletRequest req) {

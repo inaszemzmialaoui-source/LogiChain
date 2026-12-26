@@ -1,4 +1,4 @@
-
+﻿
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <jsp:include page="/WEB-INF/partiec/header-c.jspf" />
@@ -254,6 +254,13 @@
 
                         <td>
                             <div class="lot-actions">
+
+                                <a class="action-button action-primary"
+                                   href="${pageContext.request.contextPath}/lots/composition?lotId=${lot.id}"
+                                   title="Voir les détails et la composition">
+                                    <i class="bi bi-eye"></i>
+                                    Voir détails
+                                </a>
 
                                 <a class="action-button action-history"
                                    href="${pageContext.request.contextPath}/lots/historique?lotId=${lot.id}"

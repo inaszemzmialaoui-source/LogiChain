@@ -61,7 +61,7 @@ public class LoginServlet extends HttpServlet {
         session.setAttribute("roles", acteur.getRoles());
 
         response.sendRedirect(
-                request.getContextPath() + "/lots"
+                request.getContextPath() + "/accueil"
         );
     }
 }

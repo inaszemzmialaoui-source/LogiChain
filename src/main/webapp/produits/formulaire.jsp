@@ -14,7 +14,7 @@
     }
 %>
 
-<jsp:include page="/WEB-INF/header.jspf" />
+<jsp:include page="/WEB-INF/partiec/header-c.jspf" />
 
 <%
     String mode = (String) request.getAttribute("mode");

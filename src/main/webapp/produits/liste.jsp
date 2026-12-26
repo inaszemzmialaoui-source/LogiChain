@@ -15,7 +15,7 @@
     }
 %>
 
-<jsp:include page="/WEB-INF/header.jspf" />
+<jsp:include page="/WEB-INF/partiec/header-c.jspf" />
 
 <%
     List<Produit> produits =

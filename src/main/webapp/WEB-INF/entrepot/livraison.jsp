@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<jsp:include page="/WEB-INF/header.jspf"/>
+<jsp:include page="/WEB-INF/partiec/header-c.jspf"/>
 <c:if test="${not empty message}">
     <input type="hidden" id="hiddenSuccessMsg" value="<c:out value='${message}'/>">
 </c:if>

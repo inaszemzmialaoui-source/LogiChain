@@ -2,7 +2,7 @@
 <%@ page import="com.logichain.entity.Produit" %>
 <%@ page import="java.util.List" %>
 
-<jsp:include page="/WEB-INF/header.jspf" />
+<jsp:include page="/WEB-INF/partiec/header-c.jspf" />
 
 <div class="container-fluid py-4">
 

@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
-<jsp:include page="/WEB-INF/header.jspf" />
+<jsp:include page="/WEB-INF/partiec/header-c.jspf" />
 
 <style>
     @media print {

@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%-- Attributs attendus : livraisons (LivraisonClientDto), rappelEnCours (boolean).
      Cette page n'utilise ni ne lit aucun identifiant de client venant de l'URL ou d'un formulaire. --%>
-<jsp:include page="/WEB-INF/header.jspf"/>
+<jsp:include page="/WEB-INF/partiec/header-c.jspf"/>
 <div class="container page-container">
     <h1 class="h3 mb-4 fw-bold text-dark">Mes livraisons</h1>
 

@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%-- Attributs attendus : lots (LotChoixDto), erreur, lotIdSaisi, descriptionSaisie --%>
-<jsp:include page="/WEB-INF/header.jspf"/>
+<jsp:include page="/WEB-INF/partiec/header-c.jspf"/>
 <div class="row g-4">
     <div class="col-lg-7">
         <form id="formIncident" method="post" action="${pageContext.request.contextPath}/rappel/declarer" class="card-custom">

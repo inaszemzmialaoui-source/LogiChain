@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%-- Attributs attendus : lot (LotResumeDto), composants (ComposantDto), lotsDisponibles (LotChoixDto),
      erreur, message, lotComposantIdSaisi, quantiteSaisie --%>
-<jsp:include page="/WEB-INF/header.jspf"/>
+<jsp:include page="/WEB-INF/partiec/header-c.jspf"/>
 <div class="container page-container">
     <h1 class="h3 mb-4 fw-bold">Composition du lot <c:out value="${lot.numeroLot}"/></h1>
 

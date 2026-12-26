@@ -5,7 +5,7 @@
 
 <%
     // ===== Session (partie C) =====
-    Acteur acteurMenu = (Acteur) session.getAttribute("acteurConnecte");
+    jakarta.servlet.http.HttpSession sessionCourante = request.getSession(false); Acteur acteurMenu = (sessionCourante != null) ? (Acteur) sessionCourante.getAttribute("acteurConnecte") : null;
 
     // Redirection de C conservée pour conserver une inclusion statique (%@ include %).
     // Dans un jsp:include, elle est ignorée par le conteneur : la protection reste à l'AuthFilter.

@@ -255,6 +255,13 @@
                         <td>
                             <div class="lot-actions">
 
+                                <a class="action-button action-primary"
+                                   href="${pageContext.request.contextPath}/lots/composition?lotId=${lot.id}"
+                                   title="Voir les détails et la composition">
+                                    <i class="bi bi-eye"></i>
+                                    Voir détails
+                                </a>
+
                                 <a class="action-button action-history"
                                    href="${pageContext.request.contextPath}/lots/historique?lotId=${lot.id}"
                                    title="Consulter l'historique">
